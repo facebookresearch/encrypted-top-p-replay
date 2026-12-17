@@ -1,0 +1,28 @@
+name: Recorded-data replay
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  held-out-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - name: Validate recorded replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 022
+          scratch=$(mktemp -d "$RUNNER_TEMP/recorded-reader.XXXXXXXX")
+          git -c tar.umask=0022 archive HEAD | tar -x -C "$scratch"
+          pin=$(git show HEAD:TREE.json | sha256sum)
+          cd "$scratch"
+          python3 -I -B replay.py verify --manifest-sha256 "${pin%% *}"
+          python3 -I -B replay.py replay --manifest-sha256 "${pin%% *}"
+          PYTHONNOUSERSITE=1 python3 -B -m unittest -v test_replay
+          python3 -I -B replay.py verify --manifest-sha256 "${pin%% *}"

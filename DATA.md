@@ -1,0 +1,7 @@
+# Recorded inputs and reference
+
+`data/held_out_draws.json` is the complete recorded projection for this slice. A row identifies its configuration and zero-based position. It keeps mask TV, the mask-equality flag, softmax TV, and three ordered 32-character bit strings: in-nucleus, near-one-hot and exact-selection agreement. Each character preserves one recorded boolean. The reader derives its counts and confidence intervals from these flags; no aggregate counts or expected verdicts appear in the input.
+
+`reference/held_out_summary.json` is a separate, unchanged-value projection of the stored held-out summary. The reader passes only the observations to the computation and compares the full selected report afterwards. The projected positions, TV values and draw counts were checked against the original per-position summary before packaging. This reproduces the aggregation, not how the original per-draw flags were scored.
+
+The projection omits model and dataset identifiers, raw prompts and logits, token IDs, vector snapshots, key material, timing and machine metadata. It includes no training or inference code, cryptographic circuit, model weights or full experiment outputs. It does not reproduce the full-vocabulary and downstream studies, the corpus generation, the performance and parameter studies, or the original privacy measurements. No acquisition is needed for the documented slice; the rest is not available from this reader.

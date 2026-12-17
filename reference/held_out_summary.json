@@ -1,0 +1,54 @@
+{
+  "real_projection": {
+    "agree": 945,
+    "clean_draws": 960,
+    "clean_wilson95": [
+      0.9960144287366574,
+      1.0
+    ],
+    "completed": 30,
+    "completion_wilson95": [
+      0.8864866068260312,
+      0.9999999999999999
+    ],
+    "corrupted_total": 0,
+    "draws": 960,
+    "in_H": 960,
+    "mask_eq_H": 22,
+    "noh": 960,
+    "pass_a": true,
+    "pass_b": true,
+    "pass_c": true,
+    "positions": 30,
+    "tv_mask_le_0p01": 30,
+    "tv_mask_max": 0.0019582950155294836,
+    "tv_soft_max": 0.0019582941826144142,
+    "verdict": "ACCEPT"
+  },
+  "uniform_ternary": {
+    "agree": 318,
+    "clean_draws": 320,
+    "clean_wilson95": [
+      0.9881378411686904,
+      1.0
+    ],
+    "completed": 10,
+    "completion_wilson95": [
+      0.7224672001371107,
+      0.9999999999999999
+    ],
+    "corrupted_total": 0,
+    "draws": 320,
+    "in_H": 320,
+    "mask_eq_H": 7,
+    "noh": 320,
+    "pass_a": true,
+    "pass_b": true,
+    "pass_c": true,
+    "positions": 10,
+    "tv_mask_le_0p01": 10,
+    "tv_mask_max": 0.00029911187476949167,
+    "tv_soft_max": 0.0002613811627534276,
+    "verdict": "ACCEPT"
+  }
+}
